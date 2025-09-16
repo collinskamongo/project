@@ -1,0 +1,692 @@
+<!-- index.html -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ombogo Furniture Limited — Shop</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<style>
+/* styles.css - Ombogo Furniture Limited */
+
+:root {
+  --bg: #f4f6f8;
+  --card: #ffffff;
+  --text: #1c1c1c;
+  --glass: rgba(255, 255, 255, 0.8);
+  --shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
+  --accent: #2c7a7b;
+  --accent-dark: #215c5e;
+  --danger: #d64545;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+header {
+  background: var(--card);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.logo img {
+  height: 55px;
+  width: auto;
+  border-radius: 8px;
+}
+
+.brand .title {
+  font-weight: bold;
+  font-size: 1.3rem;
+}
+
+.brand .tag {
+  font-size: 0.85rem;
+  color: gray;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+nav button {
+  background: none;
+  border: none;
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 0.5rem 0.8rem;
+  border-radius: 5px;
+  transition: background 0.3s;
+}
+
+nav button:hover {
+  background: rgba(0,0,0,0.05);
+}
+
+nav button.btn {
+  background: var(--accent);
+  color: #fff;
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+}
+
+nav button.btn:hover {
+  background: var(--accent-dark);
+}
+
+nav button.ghost {
+  border: 1px solid var(--accent);
+  border-radius: 5px;
+  padding: 0.5rem 1rem;
+  color: var(--accent);
+  background: none;
+}
+
+main {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 1.5rem;
+  padding: 2rem;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+
+.products .product {
+  background: var(--card);
+  border-radius: 10px;
+  padding: 1rem;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.2s;
+}
+
+.products .product:hover {
+  transform: translateY(-4px);
+}
+
+.products .product img {
+  max-width: 60%;
+  border-radius: 8px;
+  margin-bottom: 0.5rem;
+}
+
+.products .product h3 {
+  font-size: 1.05rem;
+  margin: 0.5rem 0;
+  text-align: center;
+}
+
+.products .product button {
+  margin-top: auto;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.products .product button:hover {
+  background: var(--accent-dark);
+}
+
+.sidebar .cart-box {
+  background: var(--card);
+  padding: 1rem;
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+}
+
+.cart-list {
+  margin: 1rem 0;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.cart-item span {
+  font-size: 0.9rem;
+}
+
+.cart-item button {
+  background: var(--danger);
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  padding: 0.3rem 0.6rem;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+
+footer {
+  text-align: center;
+  padding: 1rem;
+  background: var(--card);
+  margin-top: 2rem;
+  box-shadow: var(--shadow);
+}
+
+.hidden {
+  display: none;
+}
+
+/* Forms */
+form {
+  background: var(--card);
+  padding: 1rem;
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  max-width: 400px;
+}
+
+.form-row {
+  margin-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-row label {
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+
+.form-row input,
+.form-row textarea {
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+button.btn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+button.btn:hover {
+  background: var(--accent-dark);
+}
+
+button.ghost {
+  background: none;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+/* Modals */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 20;
+}
+
+.modal .panel {
+  background: var(--card);
+  padding: 2rem;
+  border-radius: 10px;
+  max-width: 400px;
+  width: 100%;
+  box-shadow: var(--shadow);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  main {
+    grid-template-columns: 1fr;
+  }
+
+  nav {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+}
+footer {
+  background: #081223;
+  color: #2291ad;
+  padding: 2rem;
+  margin-top: 2rem;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2rem;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.footer-col h4 {
+  margin-bottom: 0.5rem;
+  color: #690c11;
+}
+
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-col ul li {
+  margin-bottom: 0.3rem;
+}
+body {
+  font-family: 'Arial', sans-serif;
+  margin: 0;
+  background: #f4f4f4;
+  color: #333;
+}
+
+header {
+  background: #2c3e50;
+  color: #fff;
+  padding: 1rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+}
+
+.logo-img {
+  height: 50px;
+  margin-right: 1rem;
+}
+
+nav {
+  background: #1ab65b;
+  display: flex;
+  gap: 1rem;
+  padding: 0.5rem 1rem;
+}
+
+nav a, nav button {
+  color: white;
+  text
+}
+
+
+
+</style>
+<body>
+  <div class="site" id="app">
+    <header>
+      <div class="logo">
+        <div class="mark" aria-hidden>
+          <img src="/IMAGES/mytlogo.jpeg" alt="Ombogo Furniture logo" style="height:50px;object-fit:contain;">
+        </div>
+        <div class="brand">
+          <div class="title" style="color: rgb(146, 146, 62)">COLLINS FURNITURE LIMITED </div>
+          <div class="tag">Comfort • Craft • Home</div>
+        </div>
+      </div>
+
+      <nav>
+        <button class="nav-link" data-route="shop">Shop</button>
+        <button class="nav-link" data-route="about">About</button>
+        <button class="nav-link" data-route="contact">Contact</button>
+        <div class="controls">
+          <div id="user-display" class="small" style="min-width:160px;text-align:right">Not signed in</div>
+          <button id="btn-login" class="ghost">Login</button>
+          <button id="btn-cart" class="btn">Cart (<span id="cart-count">0</span>)</button>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <!-- SHOP PAGE -->
+      <section id="page-shop">
+        <div class="toolbar">
+          <div class="search" role="search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 21l-4.35-4.35" stroke="#97A6C3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <input id="search" placeholder="Search furniture, e.g. sofa, table" aria-label="search products">
+          </div>
+          <select id="categoryFilter">
+            <option value="all">All categories</option>
+          </select>
+        </div>
+
+        <div class="products" id="products">
+          <!-- Sample products -->
+          <div class="product">
+            <img src="/IMAGES/MODERNSOFAr.jpeg" alt="Modern Sofa">
+            <h3>Modern Sofa</h3>
+            <p>KSh 35,000</p>
+            <button data-id="1">Add to Cart</button>
+          </div>
+
+          <div class="product">
+            <img src="/IMAGES/dinning salttable.jpeg" alt="Dining Table Set">
+            <h3>Dining Table Set</h3>
+            <p>KSh 50,000</p>
+            <button data-id="2">Add to Cart</button>
+          </div>
+
+          <div class="product">
+            <img src="/IMAGES/wooden  bed.jpeg" alt="Wooden Bed Frame">
+            <h3>Wooden Bed Frame</h3>
+            <p>KSh 45,000</p>
+            <button data-id="3">Add to Cart</button>
+          </div>
+
+          <div class="product">
+            <img src="/IMAGES/word drop.jpeg" alt="Wardrobe">
+            <h3>Wardrobe</h3>
+            <p>KSh 60,000</p>
+            <button data-id="4">Add to Cart</button>
+          </div>
+
+          <div class="product"> 
+            <img src="/IMAGES/office chair.jpeg" alt="Office Chair">
+            <h3>Office Chair</h3>
+            <p>KSh 12,000</p>
+            <button data-id="5">Add to Cart</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- CART SIDEBAR -->
+      <aside class="sidebar">
+        <div class="cart-box" aria-live="polite">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <strong>Cart</strong>
+            <small class="small" id="cart-empty-hint">Items in cart</small>
+          </div>
+          <div class="cart-list" id="cart-list"></div>
+          <div class="total">
+            <div>Total</div>
+            <div id="cart-total">KSh 0</div>
+          </div>
+          <div style="margin-top:12px;display:flex;gap:8px;">
+            <button id="btn-checkout" class="btn" style="flex:1">Checkout</button>
+            <button id="btn-clear" class="ghost" style="flex:0">Clear</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- ABOUT PAGE -->
+      <section id="page-about" class="hidden page">
+        <h2>About COLLINS Furniture Limited</h2>
+        <p>We are a family-owned furniture maker and retailer dedicated to high-quality, comfortable, and sustainably-built pieces for the modern home. Based locally and serving customers online, Ombogo Furniture Limited focuses on craftsmanship, honest pricing and friendly service.</p>
+        <h3>Our Values</h3>
+        <ul>
+          <li>Hand-selected materials</li>
+          <li>3-year warranty on frames</li>
+          <li>Custom orders available</li>
+          <li>Eco-friendly production</li>
+          <li>Customer-first service</li>
+        </ul>
+        <img src="/IMAGES/workshop.jpg" alt="Our Workshop" style="max-width:100%;margin-top:1rem;border-radius:10px;">
+      </section>
+
+      <!-- CONTACT PAGE -->
+      <section id="page-contact" class="hidden page">
+        <h2>Contact Us</h2>
+        <p class="small">Have a question or want a custom order? Use the form below or email <a class="link" href="mailto:info@ombogo-furniture.example">info@ombogo-furniture.example</a></p>
+        
+        <p><strong>Phone:</strong> +254 712 345 678</p>
+        <p><strong>Address:</strong> Ombogo Furniture Limited, Nairobi, Kenya</p>
+        <p><strong>Working Hours:</strong> Mon–Sat, 8:00am – 6:00pm</p>
+
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18..." width="100%" height="250" style="border:0;border-radius:10px;margin-top:10px;" allowfullscreen="" loading="lazy"></iframe>
+
+        <form id="contact-form" style="margin-top:20px;max-width:400px">
+          <div class="form-row"><label>Name</label><input id="ct-name" required></div>
+          <div class="form-row"><label>Email</label><input id="ct-email" type="email" required></div>
+          <div class="form-row"><label>Message</label><textarea id="ct-message" rows="4" required></textarea></div>
+          <div style="display:flex;gap:8px"><button class="btn" type="submit">Send</button><div id="contact-status" class="small" style="align-self:center"></div></div>
+        </form>
+      </section>
+    </main>
+
+    <footer>© COLLINS Furniture Limited — Built with care.</footer>
+
+    <!-- LOGIN MODAL -->
+    <div id="modal-auth" class="modal" aria-hidden>
+      <div class="panel" role="dialog" aria-modal="true">
+        <h3 id="auth-title">Sign in</h3>
+        <form style="max-width:400px;margin:auto">
+          <div class="form-row"><label>Email</label><input id="auth-email" type="email" required></div>
+          <div class="form-row"><label>Password</label><input id="auth-pass" type="password" required></div>
+          <div style="display:flex;gap:8px;align-items:center;margin-top:10px">
+            <button id="auth-submit" class="btn" type="button">Sign in</button>
+            <button id="auth-register" class="ghost" type="button">Register</button>
+            <div style="margin-left:auto" class="small"><a href="#" id="auth-close" class="link">Close</a></div>
+          </div>
+        </form>
+        <p class="small" style="margin-top:10px">(This demo uses localStorage to simulate accounts)</p>
+      </div>
+    </div>
+
+    <!-- CHECKOUT MODAL -->
+    <div id="modal-checkout" class="modal" aria-hidden>
+      <div class="panel">
+        <h3>Checkout</h3>
+        <form id="checkout-form" style="max-width:400px;margin:auto">
+          <div class="form-row"><label>Full name</label><input id="co-name" required></div>
+          <div class="form-row"><label>Email</label><input id="co-email" type="email" required></div>
+          <div class="form-row"><label>Address</label><input id="co-address" required></div>
+          <div class="form-row"><label>Notes (optional)</label><textarea id="co-notes" rows="3"></textarea></div>
+          <div style="display:flex;gap:8px;margin-top:10px"><button class="btn" type="submit">Place Order</button><button id="co-cancel" class="ghost" type="button">Cancel</button></div>
+        </form>
+      </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast" style="position:fixed;right:20px;bottom:20px;background:var(--card);padding:12px;border-radius:10px;display:none;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,0.04)"></div>
+  </div>
+
+  <footer>
+  <div class="footer-content">
+    <div class="footer-col">
+      <h4>Contact Us</h4>
+      <p><strong>Phone:</strong> 0746458942/0754804673</p>
+      <p><strong>Email:</strong> info@ombogo-furniture.example</p>
+      <p><strong>Address:</strong> Ombogo Furniture Limited, Nairobi, Kenya</p>
+    </div>
+    <div class="footer-col">
+      <h4>Our Locations</h4>
+      <ul>
+        <li>Nyeri</li>
+        <li>Kirinyaga</li>
+        <li>Embu</li>
+        <li>Meru</li>
+        <li>Laikipia</li>
+      </ul>
+    </div>
+  </div>
+
+  <marquee behavior="scroll" direction="left" scrollamount="5" style="margin-top:10px; color:#fff; background:#2c7a7b; padding:8px; border-radius:6px;">
+    Produced by COLLIINS KAMONGO LIMITED COMPANY All Rights Reserved
+  </marquee>
+</footer>
+
+
+  <script src="SCRIPT.JS">
+
+    // script.js - Ombogo Furniture Limited dynamic functionality
+
+document.addEventListener("DOMContentLoaded", () => {
+  // Elements
+  const pages = {
+    shop: document.getElementById("page-shop"),
+    about: document.getElementById("page-about"),
+    contact: document.getElementById("page-contact"),
+  };
+  const navLinks = document.querySelectorAll(".nav-link");
+  const cartCount = document.getElementById("cart-count");
+  const cartList = document.getElementById("cart-list");
+  const cartTotal = document.getElementById("cart-total");
+  const toast = document.getElementById("toast");
+
+  let cart = [];
+
+  // Routing
+  navLinks.forEach(btn => {
+    btn.addEventListener("click", () => {
+      const route = btn.dataset.route;
+      Object.keys(pages).forEach(p => pages[p].classList.add("hidden"));
+      pages[route].classList.remove("hidden");
+    });
+  });
+
+  // Add to cart
+  document.querySelectorAll(".product button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const product = btn.closest(".product");
+      const title = product.querySelector("h3").textContent;
+      const price = parseInt(product.querySelector("p").textContent.replace(/[^0-9]/g, ""));
+
+      const item = { title, price, id: btn.dataset.id };
+      cart.push(item);
+      updateCart();
+      showToast(`${title} added to cart`);
+    });
+  });
+
+  // Update cart
+  function updateCart() {
+    cartList.innerHTML = "";
+    let total = 0;
+    cart.forEach((item, index) => {
+      total += item.price;
+      const div = document.createElement("div");
+      div.className = "cart-item";
+      div.innerHTML = `
+        <span>${item.title} - KSh ${item.price}</span>
+        <button data-index="${index}">X</button>
+      `;
+      cartList.appendChild(div);
+    });
+    cartTotal.textContent = `KSh ${total}`;
+    cartCount.textContent = cart.length;
+
+    // Remove item handler
+    cartList.querySelectorAll("button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const i = btn.dataset.index;
+        cart.splice(i, 1);
+        updateCart();
+      });
+    });
+  }
+
+  // Clear cart
+  document.getElementById("btn-clear").addEventListener("click", () => {
+    cart = [];
+    updateCart();
+  });
+
+  // Checkout modal
+  const modalCheckout = document.getElementById("modal-checkout");
+  document.getElementById("btn-checkout").addEventListener("click", () => {
+    modalCheckout.removeAttribute("aria-hidden");
+  });
+  document.getElementById("co-cancel").addEventListener("click", () => {
+    modalCheckout.setAttribute("aria-hidden", true);
+  });
+  document.getElementById("checkout-form").addEventListener("submit", e => {
+    e.preventDefault();
+    showToast("Order placed successfully!");
+    cart = [];
+    updateCart();
+    modalCheckout.setAttribute("aria-hidden", true);
+  });
+
+  // Auth modal
+  const modalAuth = document.getElementById("modal-auth");
+  document.getElementById("btn-login").addEventListener("click", () => {
+    modalAuth.removeAttribute("aria-hidden");
+  });
+  document.getElementById("auth-close").addEventListener("click", e => {
+    e.preventDefault();
+    modalAuth.setAttribute("aria-hidden", true);
+  });
+
+  // Fake login system with localStorage
+  const userDisplay = document.getElementById("user-display");
+  document.getElementById("auth-submit").addEventListener("click", () => {
+    const email = document.getElementById("auth-email").value;
+    const pass = document.getElementById("auth-pass").value;
+    if (!email || !pass) return;
+
+    localStorage.setItem("user", email);
+    userDisplay.textContent = email;
+    modalAuth.setAttribute("aria-hidden", true);
+    showToast("Signed in successfully");
+  });
+
+  document.getElementById("auth-register").addEventListener("click", () => {
+    showToast("Registration successful (simulated)");
+  });
+
+  // Contact form
+  document.getElementById("contact-form").addEventListener("submit", e => {
+    e.preventDefault();
+    document.getElementById("contact-status").textContent = "Message sent!";
+    e.target.reset();
+    showToast("Message sent to Ombogo Furniture");
+  });
+
+  // Toast helper
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.style.display = "block";
+    setTimeout(() => {
+      toast.style.display = "none";
+    }, 3000);
+  }
+});
+  </script>
+</body>
+</html>
